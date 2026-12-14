@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How the website and extension handle Pinterest references, local data, credentials and optional AI.">
+<title>Privacy policy | HEIGHTEENCREATIVE AI STUDIO</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a class="wordmark" href="../"><b aria-hidden="true">H</b> HEIGHTEENCREATIVE <span>AI STUDIO</span></a>
+<nav><a href="../">Studio</a><a href="./">Privacy</a><a href="#contact">Contact</a></nav></header>
+<main><section class="policy">
+<p class="tag">HEIGHTEENCREATIVE AI STUDIO &nbsp; / &nbsp; 15 December 2026</p>
+<h1>Privacy policy<span>.</span></h1>
+<p>This policy covers the public website and the personal development build of HEIGHTEENCREATIVE AI STUDIO, an independent Adobe Illustrator extension. The extension runs on the designer’s computer. The website does not provide a login or run the extension.</p>
+<h2>Visiting this website</h2>
+<p>GitHub Pages hosts these static pages. GitHub logs visitors’ IP addresses for security. This site adds no analytics scripts, advertising trackers, cookies or submission forms. Following an external link takes you to a service with its own policies. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</p>
+<h2>Pinterest access</h2>
+<p>The Pinterest integration is in development. Live API synchronization is pending verification. The following describes how the implemented sync tool is designed to work when authorized.</p>
+<p>The designer registers a board by URL and assigns it to a personal or project library. Sync runs on request for the current project or all registered boards. It uses Pinterest read permissions <strong>boards:read</strong> and <strong>pins:read</strong> to find boards and read their pins. It may list accessible boards to match a name and owner, then request pins for the selected boards. It has no function to publish, edit or delete pins.</p>
+<p>The tool sends a bearer token and relevant board requests to Pinterest’s API. It requests accessible image previews from Pinterest’s image service without the bearer token. These requests expose normal network information such as the computer’s public IP address to the receiving service. See <a href="https://policy.pinterest.com/en/privacy-policy">Pinterest’s privacy policy</a>.</p>
+<h2>Tokens and connection settings</h2>
+<p>A Pinterest access token entered in the extension stays in the panel field until cleared or the session ends. For sync, the panel passes it to a local helper through standard input. The helper can also read a token configured in the computer’s environment. The library does not store this token. Clearing the panel does not remove an environment setting or revoke Pinterest access.</p>
+<h2>What the library keeps</h2>
+<p>For each supported preview, the helper processes image data in memory. It estimates color distribution, contrast, density and visual balance from a small sample. The sync tool saves measurements and suggested design principles locally, without saving a copy of the preview image in the library. These estimates can influence spacing and heading size. They do not establish the designer’s preferences on their own.</p>
+<p>Local records include board names, URLs and identifiers, categories, library scope, associated project IDs, pin or image identifiers, sample hashes, analysis results, counts, sync times and errors. Older pilot records can include preview URLs. A single analysis can serve multiple boards. The local library can be consulted by the extension and by authorized development tools with access to the computer.</p>
+<h2>Project data and optional AI</h2>
+<p>Project files, supplied assets, briefs, selected fonts and generated suggestions may be stored in local application folders or the extension’s local storage. Core layout generation and saved reference matching work offline.</p>
+<ul>
+<li>Local AI suggestions send brief fields, which can include the project description, to a local Ollama service. Local model settings determine how that service processes requests.</li>
+<li>Optional direct OpenAI suggestions send selected brief fields and intermediate analysis to OpenAI. A connection check also contacts OpenAI. The panel keeps the API key for the session and requests that responses not be stored. Provider logging and retention may still apply. See <a href="https://developers.openai.com/api/docs/guides/your-data">OpenAI’s API data controls</a>.</li>
+<li>An optional local gateway can receive generation requests and forward them to an external provider depending on its configuration.</li>
+</ul>
+<p>The built-in reference matching feature does not send its Pinterest library or preview images to these AI providers. Information the designer puts into a brief may be included in a provider request. Avoid adding confidential material to requests unless authorized.</p>
+<h2>Retention and deletion</h2>
+<p>Local records have no automatic expiry. Removing a pin on Pinterest or deleting a project does not automatically erase its analysis from the shared library. Sync can keep previously analyzed records. To stop access, clear the token, remove any configured environment token and revoke the authorization through Pinterest.</p>
+<p>Use Reset brief to clear the current brief and its suggestions. Use the project deletion control to remove a local project. Separately stored preferences, original files, exports and backups may remain. To remove the entire reference library, close the extension and remove the <strong>references</strong> folder inside the application’s HEIGHTEENCREATIVE_AI_STUDIO folder in Windows Roaming AppData. This removes shared and pilot records for all projects. There is no per-pin deletion control in this build.</p>
+<h2>Questions and requests</h2>
+<p>For help removing a particular record, questions about this policy or a privacy request, email <a href="mailto:muhnurhadi18@gmail.com">muhnurhadi18@gmail.com</a>. Please omit tokens and private artwork. Your email address and message will be used to respond through email. This page will be updated as the integration changes.</p>
+</section></main>
+<footer id="contact"><div><p class="tag">Contact</p><a href="mailto:muhnurhadi18@gmail.com">muhnurhadi18@gmail.com</a></div><a href="../">Back to studio &nearr;</a></footer>
+</body></html>
